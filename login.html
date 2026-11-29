@@ -494,7 +494,6 @@
         return null;
       }
       try { localStorage.setItem("sac_session", wanted); } catch(e){}
-      try { if (window.Android && window.Android.onLogin) window.Android.onLogin(wanted); } catch(e){}
       window.location.href = "index.html";
       return null;
     }).catch(function(err){
