@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Students of Madha Arts and Science College log in with their Register Number and date of birth to see their details and attendance. Live from MASC-Attendance (Firebase)." />
+<meta name="description" content="Students of Madha Arts and Science College log in with their Register Number and the phone number saved in MASC to see their details and attendance. Live from MASC-Attendance (Firebase)." />
 <link rel="icon" href="data:image/jpeg;base64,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" />
 <title>Student Attendance Check</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -254,9 +254,6 @@
   #leaveForm .field label{display:block;font-weight:700;font-size:.92rem;margin-bottom:4px}
   #leaveForm input{width:100%;min-height:48px;padding:10px 14px;font-size:1rem;font-weight:600;color:var(--ink);background:var(--surface-2);border:2px solid var(--border);border-radius:10px;outline:none}
   #leaveForm input:focus{border-color:var(--accent);background:var(--surface)}
-  /* v1.9.3: leave status badges — Pending (yellow), Accepted (green),
-     Rejected (red); local-only leaves get a neutral badge. */
-  .pill.local{background:var(--surface-2);color:var(--muted);border:1px solid var(--border)}
 
   /* ---------- v1.8: calendar ---------- */
   .cal-nav{display:flex;align-items:center;gap:8px;margin:8px 0 12px}
@@ -292,6 +289,7 @@
   <div id="result" aria-live="polite"></div>
 
 
+  <p class="foot">Data source: <a href="https://github.com/sreejithsureshkumar7-sketch/MASC-Attendance" target="_blank" rel="noopener">MASC-Attendance</a> · Firebase project <span class="mono">college-attendance-syste-62e89</span></p>
 
 </main>
 
@@ -307,21 +305,15 @@
 
   var PROJECT = "college-attendance-syste-62e89";
   var BASE = "https://firestore.googleapis.com/v1/projects/" + PROJECT + "/databases/(default)/documents";
-  /* v1.9.5: server URL is hardcoded — the leave form no longer shows
-     a Server URL field (students could point leaves anywhere). */
-  var SERVER_URL = "https://student-attendance-server-9j9b.onrender.com";
 
   var statusDot = document.getElementById("statusDot");
   var statusText = document.getElementById("statusText");
   var result = document.getElementById("result");
 
-  /* v1.9.3: the login password is the student's date of birth
-     (student doc `dob` field, DDMM or DDMMYYYY digits) — see login.html.
-     Once a dob is set, the phone number no longer works as a password. */
   /* ---------- Language (English / Tamil) ---------- */
   var I18N = {
-    en: { title:"Check your attendance", lede:"Your details and attendance, live from the college MASC attendance system — your percentage, present / absent days, and the date-wise list.", regLabel:"Register Number", regHint:"The number on your college ID / hall ticket — for example 222509250.", passLabel:"Password", passHint:"Your date of birth (DDMMYYYY, e.g. 14012008) — first time, log in with your phone number to set it.", login:"Log in", loggingIn:"Logging in…", logout:"Log out", attendance:"Attendance", total:"Total", present:"Present", absent:"Absent", late:"Late", nothingMarked:"Nothing marked yet", periodMarked:" period marked", periodsMarked:" periods marked", below75:"Below 75%", lowWarn:"Below 75% — your attendance is under the usual minimum. Attend regularly and talk to your class staff if you need help.", goodMsg:"Good — your attendance is at or above 75%. Keep it up.", dateWise:"Date-wise attendance", dateWiseSub:"Newest day first · one row per period", noAtt:"No attendance has been marked for you in MASC yet.<br/>Your percentage will appear here as soon as your teacher marks attendance.", yourDetails:"Your details", name:"Name", regNo:"Register Number", roll:"Roll No", dept:"Department", year:"Year", section:"Section", gender:"Gender", email:"Email", phone:"Phone", address:"Address", parentPhone:"Parent Phone", dob:"Date of birth", notFoundTitle:"Register Number not found", notFoundBody:"No student in the MASC attendance system has this Register Number. Check the number on your college ID and try again. If it is still not found, ask your class staff to add your Register Number in MASC.", enterReg:"Enter your Register Number first.", enterPass:"Enter your password — your date of birth (DDMMYYYY). First time, use the phone number saved for you in MASC.", noPhone:"No phone number is saved for this student in MASC — ask your class staff to add it.", wrongPass:"Wrong password. Try again.", loadError:"Could not load attendance from MASC Firebase. Check your internet connection and try again.", subjectWise:"Subject-wise attendance", downloadReport:"Download report (PDF)", leaveTitle:"Leave request", leaveFrom:"From", leaveTo:"To", leaveReason:"Reason", leaveSubmit:"Apply for leave", leaveSaved:"Saved on this phone. Teacher approval needs the server / MASC app.", leaveListTitle:"Your leave requests", leaveServer:"Server URL (optional)", leaveServerHint:"If the server is deployed, paste its URL here — the leave request will reach the teacher. Otherwise the leave is saved only on this phone.", leaveFill:"Fill from date, to date and reason.", leavePending:"Pending", leaveAccepted:"Accepted", leaveRejected:"Rejected", leavePhoneOnly:"Saved on this phone", timetableTitle:"Today's timetable", ttNone:"Timetable is not published in MASC yet.", calendar:"Calendar", calToday:"Today", calLegendPresent:"Present", calLegendAbsent:"Absent / Leave", calNoMark:"No attendance marked on this day.", calLeave:"Leave" },
-    ta: { title:"உங்கள் வருகையைப் பார்க்கவும்", lede:"உங்கள் விவரங்களும் வருகையும் — கல்லூரி MASC வருகை முறையிலிருந்து நேரடியாக. சதவீதம், வந்த / வராத நாட்கள் மற்றும் தேதி வாரியான பட்டியல்.", regLabel:"பதிவு எண்", regHint:"உங்கள் கல்லூரி அடையாள அட்டை / ஹால் டிக்கெட்டில் உள்ள எண் — எடுத்துக்காட்டு 222509250.", passLabel:"கடவுச்சொல்", passHint:"உங்கள் பிறந்த தேதி (DDMMYYYY, எ.கா. 14012008) — முதல் முறை உங்கள் தொலைபேசி எண்ணைக் கொண்டு உள்நுழைந்து அதை அமைக்கவும்.", login:"உள்நுழை", loggingIn:"உள்நுழைகிறது…", logout:"வெளியேறு", attendance:"வருகை", total:"மொத்தம்", present:"வந்தவர்", absent:"வராதவர்", late:"தாமதம்", nothingMarked:"இன்னும் குறிக்கப்படவில்லை", periodMarked:" காலம் குறிக்கப்பட்டது", periodsMarked:" காலங்கள் குறிக்கப்பட்டன", below75:"75%-க்குக் கீழே", lowWarn:"75%-க்குக் கீழே — உங்கள் வருகை வழக்கமான குறைந்தபட்சத்தை விடக் குறைவு. தவறாமல் வகுப்புக்கு வந்து, உதவி தேவைப்பட்டால் உங்கள் வகுப்பு ஆசிரியரிடம் பேசுங்கள்.", goodMsg:"நல்லது — உங்கள் வருகை 75% அல்லது அதற்கு மேல் உள்ளது. தொடர்ந்து இப்படியே வைத்துக்கொள்ளுங்கள்.", dateWise:"தேதி வாரியான வருகை", dateWiseSub:"புதிய நாள் முதலில் · ஒரு வரிசையில் ஒரு காலம்", noAtt:"MASC-இல் உங்களுக்கு இன்னும் வருகை குறிக்கப்படவில்லை.<br/>உங்கள் ஆசிரியர் வருகை குறித்தவுடன் உங்கள் சதவீதம் இங்கே தோன்றும்.", yourDetails:"உங்கள் விவரங்கள்", name:"பெயர்", regNo:"பதிவு எண்", roll:"ரோல் எண்", dept:"துறை", year:"ஆண்டு", section:"பிரிவு", gender:"பாலினம்", email:"மின்னஞ்சல்", phone:"தொலைபேசி", address:"முகவரி", parentPhone:"பெற்றோர் தொலைபேசி", dob:"பிறந்த தேதி", notFoundTitle:"பதிவு எண் கிடைக்கவில்லை", notFoundBody:"MASC வருகை முறையில் இந்தப் பதிவு எண் கொண்ட மாணவர் யாரும் இல்லை. உங்கள் கல்லூரி அடையாள அட்டையில் உள்ள எண்ணைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும். இன்னும் கிடைக்கவில்லை என்றால், உங்கள் வகுப்பு ஆசிரியரிடம் MASC-இல் உங்கள் பதிவு எண்ணைச் சேர்க்கச் சொல்லுங்கள்.", enterReg:"முதலில் உங்கள் பதிவு எண்ணை உள்ளிடவும்.", enterPass:"உங்கள் கடவுச்சொல்லை உள்ளிடவும் — உங்கள் பிறந்த தேதி (DDMMYYYY). முதல் முறை, MASC-இல் உங்களுக்காகச் சேமிக்கப்பட்டுள்ள தொலைபேசி எண்ணைப் பயன்படுத்தவும்.", noPhone:"MASC-இல் இந்த மாணவருக்குத் தொலைபேசி எண் எதுவும் சேமிக்கப்படவில்லை — உங்கள் வகுப்பு ஆசிரியரிடம் சேர்க்கச் சொல்லுங்கள்.", wrongPass:"தவறான கடவுச்சொல். மீண்டும் முயற்சிக்கவும்.", loadError:"MASC Firebase-இலிருந்து வருகையை ஏற்ற முடியவில்லை. உங்கள் இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.", subjectWise:"பாட வாரியான வருகை", downloadReport:"அறிக்கையைப் பதிவிறக்குக (PDF)", leaveTitle:"விடுப்பு விண்ணப்பம்", leaveFrom:"முதல்", leaveTo:"வரை", leaveReason:"காரணம்", leaveSubmit:"விடுப்பு விண்ணப்பிக்கவும்", leaveSaved:"உங்கள் தொலைபேசியில் சேமிக்கப்பட்டது. ஆசிரியர் ஒப்புதலுக்கு சர்வர் / MASC செயலி தேவை.", leaveListTitle:"உங்கள் விடுப்பு விண்ணப்பங்கள்", leaveServer:"சர்வர் முகவரி (விருப்பம்)", leaveServerHint:"Server deploy pannina, andha URL-ah inga paste pannu — leave request teacher-kitta pogum. Illana leave phone-la mattum save aagum.", leaveFill:"முதல் தேதி, கடைசி தேதி மற்றும் காரணத்தை நிரப்பவும்.", leavePending:"நிலுவையில் உள்ளது", leaveAccepted:"ஏற்கப்பட்டது", leaveRejected:"நிராகரிக்கப்பட்டது", leavePhoneOnly:"இந்தத் தொலைபேசியில் சேமிக்கப்பட்டது", timetableTitle:"இன்றைய அட்டவணை", ttNone:"MASC-இல் அட்டவணை இன்னும் வெளியிடப்படவில்லை.", calendar:"நாட்காட்டி", calToday:"இன்று", calLegendPresent:"வந்தவர்", calLegendAbsent:"வராதவர் / விடுப்பு", calNoMark:"இந்த நாளில் வருகை குறிக்கப்படவில்லை.", calLeave:"விடுப்பு" }
+    en: { title:"Check your attendance", lede:"Your details and attendance, live from the college MASC attendance system — your percentage, present / absent days, and the date-wise list.", regLabel:"Register Number", regHint:"The number on your college ID / hall ticket — for example 222509250.", passLabel:"Password", passHint:"Your password is the phone number saved for you in MASC.", login:"Log in", loggingIn:"Logging in…", logout:"Log out", attendance:"Attendance", total:"Total", present:"Present", absent:"Absent", late:"Late", nothingMarked:"Nothing marked yet", periodMarked:" period marked", periodsMarked:" periods marked", below75:"Below 75%", lowWarn:"Below 75% — your attendance is under the usual minimum. Attend regularly and talk to your class staff if you need help.", goodMsg:"Good — your attendance is at or above 75%. Keep it up.", dateWise:"Date-wise attendance", dateWiseSub:"Newest day first · one row per period", noAtt:"No attendance has been marked for you in MASC yet.<br/>Your percentage will appear here as soon as your teacher marks attendance.", yourDetails:"Your details", name:"Name", regNo:"Register Number", roll:"Roll No", dept:"Department", year:"Year", section:"Section", gender:"Gender", email:"Email", phone:"Phone", address:"Address", parentPhone:"Parent Phone", notFoundTitle:"Register Number not found", notFoundBody:"No student in the MASC attendance system has this Register Number. Check the number on your college ID and try again. If it is still not found, ask your class staff to add your Register Number in MASC.", enterReg:"Enter your Register Number first.", enterPass:"Enter your password — the phone number saved for you in MASC.", noPhone:"No phone number is saved for this student in MASC — ask your class staff to add it.", wrongPass:"Wrong password. Try again.", loadError:"Could not load attendance from MASC Firebase. Check your internet connection and try again.", subjectWise:"Subject-wise attendance", downloadReport:"Download report (PDF)", leaveTitle:"Leave request", leaveFrom:"From", leaveTo:"To", leaveReason:"Reason", leaveSubmit:"Apply for leave", leaveSaved:"Sent to MASC — your Class Incharge / HOD will Accept or Reject it. You can see the status here.", leaveFailed:"Could not reach MASC — check your internet and try again. (Saved on this phone only.)", leaveDuplicate:"You already have a leave request for one of those dates.", leaveTooLong:"Leave can be at most 30 days at a time.", leaveToBeforeFrom:"The To date must be on or after the From date.", leaveListTitle:"Your leave requests", leaveServer:"Server URL (optional)", leaveServerHint:"If the server is deployed, paste its URL here — the leave request will reach the teacher. Otherwise the leave is saved only on this phone.", leaveFill:"Fill from date, to date and reason.", timetableTitle:"Today's timetable", ttNone:"Timetable is not published in MASC yet.", calendar:"Calendar", calToday:"Today", calLegendPresent:"Present", calLegendAbsent:"Absent / Leave", calNoMark:"No attendance marked on this day.", calLeave:"Leave" },
+    ta: { title:"உங்கள் வருகையைப் பார்க்கவும்", lede:"உங்கள் விவரங்களும் வருகையும் — கல்லூரி MASC வருகை முறையிலிருந்து நேரடியாக. சதவீதம், வந்த / வராத நாட்கள் மற்றும் தேதி வாரியான பட்டியல்.", regLabel:"பதிவு எண்", regHint:"உங்கள் கல்லூரி அடையாள அட்டை / ஹால் டிக்கெட்டில் உள்ள எண் — எடுத்துக்காட்டு 222509250.", passLabel:"கடவுச்சொல்", passHint:"உங்கள் கடவுச்சொல் MASC-இல் உங்களுக்காகச் சேமிக்கப்பட்டுள்ள தொலைபேசி எண்.", login:"உள்நுழை", loggingIn:"உள்நுழைகிறது…", logout:"வெளியேறு", attendance:"வருகை", total:"மொத்தம்", present:"வந்தவர்", absent:"வராதவர்", late:"தாமதம்", nothingMarked:"இன்னும் குறிக்கப்படவில்லை", periodMarked:" காலம் குறிக்கப்பட்டது", periodsMarked:" காலங்கள் குறிக்கப்பட்டன", below75:"75%-க்குக் கீழே", lowWarn:"75%-க்குக் கீழே — உங்கள் வருகை வழக்கமான குறைந்தபட்சத்தை விடக் குறைவு. தவறாமல் வகுப்புக்கு வந்து, உதவி தேவைப்பட்டால் உங்கள் வகுப்பு ஆசிரியரிடம் பேசுங்கள்.", goodMsg:"நல்லது — உங்கள் வருகை 75% அல்லது அதற்கு மேல் உள்ளது. தொடர்ந்து இப்படியே வைத்துக்கொள்ளுங்கள்.", dateWise:"தேதி வாரியான வருகை", dateWiseSub:"புதிய நாள் முதலில் · ஒரு வரிசையில் ஒரு காலம்", noAtt:"MASC-இல் உங்களுக்கு இன்னும் வருகை குறிக்கப்படவில்லை.<br/>உங்கள் ஆசிரியர் வருகை குறித்தவுடன் உங்கள் சதவீதம் இங்கே தோன்றும்.", yourDetails:"உங்கள் விவரங்கள்", name:"பெயர்", regNo:"பதிவு எண்", roll:"ரோல் எண்", dept:"துறை", year:"ஆண்டு", section:"பிரிவு", gender:"பாலினம்", email:"மின்னஞ்சல்", phone:"தொலைபேசி", address:"முகவரி", parentPhone:"பெற்றோர் தொலைபேசி", notFoundTitle:"பதிவு எண் கிடைக்கவில்லை", notFoundBody:"MASC வருகை முறையில் இந்தப் பதிவு எண் கொண்ட மாணவர் யாரும் இல்லை. உங்கள் கல்லூரி அடையாள அட்டையில் உள்ள எண்ணைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும். இன்னும் கிடைக்கவில்லை என்றால், உங்கள் வகுப்பு ஆசிரியரிடம் MASC-இல் உங்கள் பதிவு எண்ணைச் சேர்க்கச் சொல்லுங்கள்.", enterReg:"முதலில் உங்கள் பதிவு எண்ணை உள்ளிடவும்.", enterPass:"உங்கள் கடவுச்சொல்லை உள்ளிடவும் — MASC-இல் உங்களுக்காகச் சேமிக்கப்பட்டுள்ள தொலைபேசி எண்.", noPhone:"MASC-இல் இந்த மாணவருக்குத் தொலைபேசி எண் எதுவும் சேமிக்கப்படவில்லை — உங்கள் வகுப்பு ஆசிரியரிடம் சேர்க்கச் சொல்லுங்கள்.", wrongPass:"தவறான கடவுச்சொல். மீண்டும் முயற்சிக்கவும்.", loadError:"MASC Firebase-இலிருந்து வருகையை ஏற்ற முடியவில்லை. உங்கள் இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.", subjectWise:"பாட வாரியான வருகை", downloadReport:"அறிக்கையைப் பதிவிறக்குக (PDF)", leaveTitle:"விடுப்பு விண்ணப்பம்", leaveFrom:"முதல்", leaveTo:"வரை", leaveReason:"காரணம்", leaveSubmit:"விடுப்பு விண்ணப்பிக்கவும்", leaveSaved:"MASC-க்கு அனுப்பப்பட்டது. உங்கள் Class Incharge / HOD Accept / Reject பண்ணுவாங்க. Status-ah inga paakalam.", leaveFailed:"MASC-ஐ தொடர்பு கொள்ள முடியல — internet check panni marupadi try pannunga. (Phone-la mattum save aachu.)", leaveDuplicate:"Andha dates la already oru leave request iruku.", leaveTooLong:"Oru time la max 30 days leave mattum apply panna mudiyum.", leaveToBeforeFrom:"To date, From date-ku aprom thaan irukanum.", leaveListTitle:"உங்கள் விடுப்பு விண்ணப்பங்கள்", leaveServer:"சர்வர் முகவரி (விருப்பம்)", leaveServerHint:"Server deploy pannina, andha URL-ah inga paste pannu — leave request teacher-kitta pogum. Illana leave phone-la mattum save aagum.", leaveFill:"முதல் தேதி, கடைசி தேதி மற்றும் காரணத்தை நிரப்பவும்.", timetableTitle:"இன்றைய அட்டவணை", ttNone:"MASC-இல் அட்டவணை இன்னும் வெளியிடப்படவில்லை.", calendar:"நாட்காட்டி", calToday:"இன்று", calLegendPresent:"வந்தவர்", calLegendAbsent:"வராதவர் / விடுப்பு", calNoMark:"இந்த நாளில் வருகை குறிக்கப்படவில்லை.", calLeave:"விடுப்பு" }
   };
   var lang = "en";
   try { lang = localStorage.getItem("sac_lang") || "en"; } catch(e){}
@@ -345,7 +337,7 @@
 
   /* ---------- Mobile notification via native bridge (local, no server) ---------- */
   function notifyPhone(title, msg){
-    try { if (window.Android && window.Android.showNotification) window.Android.showNotification(String(title), String(msg)); } catch(e){}
+    try { if (window.AndroidBridge && window.AndroidBridge.showNotification) window.AndroidBridge.showNotification(String(title), String(msg)); else if (window.Android && window.Android.showNotification) window.Android.showNotification(String(title), String(msg)); } catch(e){}
   }
   function maybeNotify(student, records, pct){
     try {
@@ -376,7 +368,6 @@
     lines.push("Register Number: " + (student.regNo || ""));
     lines.push("Department: " + (student.department || "") + " | Year: " + (student.year || "") + " | Section: " + (student.section || ""));
     lines.push("Roll No: " + (student.roll || "") + " | Gender: " + (student.gender || ""));
-    lines.push("Date of birth: " + formatDob(student.dob));
     lines.push("Overall attendance: " + (pct === null ? "—" : pct + "%") + "  (Present " + present + " / Absent " + absent + " / Late " + late + " / Total " + total + ")");
     lines.push("");
     lines.push("Subject-wise attendance:");
@@ -391,20 +382,6 @@
       lines.push(" - " + (r.date || "") + "  Period " + (r.period || "—") + "  " + (r.subject || "Class") + "  " + (r.status || ""));
     });
     var fname = "attendance-report-" + (student.regNo || "student") + ".pdf";
-    /* v1.9.5: a plain WebView ignores blob-anchor downloads, so save
-       through the native bridge (Android.saveFile writes to Downloads)
-       when it exists; the anchor click stays only as a desktop fallback. */
-    function saveViaBridge(base64, name, mime){
-      try {
-        if (window.Android && window.Android.saveFile){ window.Android.saveFile(String(base64), String(name), String(mime)); return true; }
-      } catch(e){}
-      return false;
-    }
-    function anchorDownload(href, name){
-      var a = document.createElement("a");
-      a.href = href; a.download = name;
-      document.body.appendChild(a); a.click(); a.remove();
-    }
     try {
       if (window.jspdf && window.jspdf.jsPDF){
         var doc = new window.jspdf.jsPDF();
@@ -419,21 +396,17 @@
             doc.text(w, 14, y); y += 6;
           });
         });
-        var dataUri = doc.output("datauristring");
-        var pdfB64 = String(dataUri).split(",")[1] || "";
-        if (pdfB64 && saveViaBridge(pdfB64, fname, "application/pdf")) return;
         doc.save(fname);
         return;
       }
       throw new Error("jsPDF unavailable");
     } catch(e){
       var htmlDoc = "<!doctype html><html><head><meta charset='utf-8'><title>Attendance Report</title></head><body><pre>" + lines.map(function(l){ return l.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }).join("\n") + "</pre></body></html>";
-      var htmlB64 = "";
-      try { htmlB64 = btoa(unescape(encodeURIComponent(htmlDoc))); } catch(err){}
-      if (htmlB64 && saveViaBridge(htmlB64, fname.replace(/\.pdf$/, ".html"), "text/html")) return;
       var blob = new Blob([htmlDoc], {type:"text/html;charset=utf-8"});
       var url = URL.createObjectURL(blob);
-      anchorDownload(url, fname.replace(/\.pdf$/, ".html"));
+      var a = document.createElement("a");
+      a.href = url; a.download = fname.replace(/\.pdf$/, ".html");
+      document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
     }
   }
@@ -448,12 +421,17 @@
     }
     function renderTT(docs){
       var mine = docs.filter(function(d){
-        var dayOk = !d.day || String(d.day).toLowerCase().indexOf(today.toLowerCase().slice(0,3)) === 0 || String(d.day).toLowerCase() === today.toLowerCase();
+        // Madha writes dayOfWeek as a number (Mon=1..Sat=6); old docs may
+        // still carry a "day" name. Match today properly (M4 fix).
+        var dow = new Date().getDay();
+        var dayOk = (d.dayOfWeek === undefined || d.dayOfWeek === null || d.dayOfWeek === "")
+          ? (!d.day || String(d.day).toLowerCase().indexOf(today.toLowerCase().slice(0,3)) === 0 || String(d.day).toLowerCase() === today.toLowerCase())
+          : (Number(d.dayOfWeek) === dow);
         var depOk = !d.department || String(d.department).toLowerCase() === String(student.department || "").toLowerCase();
         var yrOk = !d.year || String(d.year).toLowerCase() === String(student.year || "").toLowerCase();
         return dayOk && depOk && yrOk;
       });
-      var list = mine.length ? mine : docs.filter(function(d){ return !d.day; });
+      var list = mine.length ? mine : docs.filter(function(d){ return (d.dayOfWeek === undefined || d.dayOfWeek === null || d.dayOfWeek === "") && !d.day; });
       if (!list.length){ empty(); return; }
       var h = "<h2>" + esc(t("timetableTitle")) + " — " + esc(today) + "</h2>";
       var anyRow = false;
@@ -465,7 +443,7 @@
           if (subj) rows.push({ p: j, s: subj });
         }
         if (d.periods) String(d.periods).split(/[,;|]/).forEach(function(p, idx){ if (String(p).trim()) rows.push({ p: idx + 1, s: String(p).trim() }); });
-        if (d.subject && !rows.length) rows.push({ p: d.period || 1, s: d.subject });
+        if (d.subject && !rows.length) rows.push({ p: String(d.period || "1").replace(/[^0-9]/g, "") || "1", s: d.subject });
         rows.forEach(function(r){
           anyRow = true;
           h += '<div class="day-row"><span class="period">Period ' + esc(r.p) + "</span>" + '<span class="subject">' + esc(r.s) + "</span></div>";
@@ -483,113 +461,122 @@
     tryNext(["timetable", "timetables", "schedule"], 0);
   }
 
-  /* ---------- Leave request (local first, optional server POST) ---------- */
-  /* v1.9.3: the leave list now also shows the teacher's decision.
-     Server leaves are read from the Firestore `leaveRequests` collection
-     (structured query on regNo, newest first; list-all fallback so a
-     regNo stored as a number still matches). Local-only leaves keep
-     showing with a "Saved on this phone" badge. If the Firestore read
-     fails, the page still works with the local list. */
-  var serverLeaveItems = [];   /* server leaves, also used for the calendar */
+  /* ---------- Leave request — connected to MASC (Firestore) ----------
+     Writes to the SAME "studentLeaveRequests" collection the Madha
+     Attendance app reads, so the Class Incharge / HOD sees it there
+     and can Accept / Reject it. One document per day in the range. */
+  var serverLeavesCache = []; // studentLeaveRequests docs for the logged-in student
+  var serverLeavesLoaded = false;
+  function leaveStatusPill(status){
+    var s = String(status || "Pending");
+    return s === "Accepted" ? "present" : (s === "Rejected" ? "absent" : "late");
+  }
+  function firestoreField(v){
+    if (v && typeof v === "object" && (v.stringValue !== undefined || v.booleanValue !== undefined || v.integerValue !== undefined || v.timestampValue !== undefined)) return v;
+    return { stringValue: String(v == null ? "" : v) };
+  }
+  function postDoc(collection, fields){
+    var body = { fields: {} };
+    Object.keys(fields).forEach(function(k){ body.fields[k] = firestoreField(fields[k]); });
+    return fetch(BASE + "/" + collection, { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify(body) }).then(function(res){
+      if (!res.ok) throw new Error("Firebase returned " + res.status);
+      return res.json();
+    });
+  }
+  function fetchStudentLeaves(student){
+    return fetchCollection("studentLeaveRequests").then(function(list){
+      serverLeavesCache = list.filter(function(d){
+        return (student.id && d.studentId === student.id) || (student.roll && d.roll && String(d.roll) === String(student.roll));
+      }).sort(function(a,b){ return String(b.date || "").localeCompare(String(a.date || "")); });
+      serverLeavesLoaded = true;
+      return serverLeavesCache;
+    }).catch(function(){ serverLeavesLoaded = false; return serverLeavesCache; });
+  }
   function wireLeaveForm(student){
     var formEl = document.getElementById("leaveForm");
     if (!formEl) return;
     var key = "sac_leaves_" + normReg(student.regNo);
-    function readLeaves(){
-      try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch(e){ return []; }
-    }
-    function normLeaveStatus(v){
-      var x = String(v || "").trim().toLowerCase();
-      if (x === "accepted" || x === "approved" || x === "approve") return "accepted";
-      if (x === "rejected" || x === "declined" || x === "reject") return "rejected";
-      return "pending";
-    }
-    function leaveDates(it){
-      return { from: it.from || it.fromDate || it.startDate || "", to: it.to || it.toDate || it.endDate || "", reason: it.reason || "" };
-    }
-    function statusLabel(st){
-      return st === "accepted" ? t("leaveAccepted") : (st === "rejected" ? t("leaveRejected") : t("leavePending"));
-    }
-    function statusPill(st){
-      return st === "accepted" ? "present" : (st === "rejected" ? "absent" : "late");
-    }
     function renderLeaves(){
       var list = document.getElementById("leaveList");
       if (!list) return;
-      var merged = [];
-      serverLeaveItems.forEach(function(sv){
-        var d = leaveDates(sv);
-        merged.push({ from: d.from, to: d.to, reason: d.reason, status: normLeaveStatus(sv.status) });
-      });
-      readLeaves().forEach(function(it){
-        var d = leaveDates(it);
-        var dup = merged.some(function(m){ return m.from === d.from && m.to === d.to && String(m.reason || "") === String(d.reason || ""); });
-        if (!dup) merged.push({ from: d.from, to: d.to, reason: d.reason, status: "local" });
-      });
-      merged.sort(function(a, b){ var x = a.from || "", y = b.from || ""; return x < y ? 1 : (x > y ? -1 : 0); });
-      if (!merged.length){ list.innerHTML = "<p class='sub' style='color:var(--muted)'>—</p>"; return; }
-      list.innerHTML = merged.map(function(it){
-        var badge = it.status === "local"
-          ? '<span class="pill local">' + esc(t("leavePhoneOnly")) + '</span>'
-          : '<span class="pill ' + statusPill(it.status) + '">' + esc(statusLabel(it.status)) + '</span>';
-        return '<div class="day-row"><span class="subject">' + esc(it.from) + " \u2192 " + esc(it.to) + " — " + esc(it.reason) + '</span>' + badge + '</div>';
+      var items = serverLeavesLoaded ? serverLeavesCache : [];
+      if (!items.length){
+        // Fall back to the old phone-only leaves saved before the connection.
+        try { items = JSON.parse(localStorage.getItem(key) || "[]").map(function(it){ return { date: it.from, fromDate: it.from, toDate: it.to, reason: it.reason, status: it.status || "Saved on this phone" }; }); } catch(e){ items = []; }
+      }
+      if (!items.length){ list.innerHTML = "<p class='sub' style='color:var(--muted)'>—</p>"; return; }
+      list.innerHTML = items.map(function(it){
+        var range = (it.toDate && it.toDate !== it.date) ? esc(it.date) + " → " + esc(it.toDate) : esc(it.date || it.fromDate || "");
+        var st = it.status || "Pending";
+        return '<div class="day-row"><span class="subject">' + range + " — " + esc(it.reason || "") + '</span><span class="pill ' + leaveStatusPill(st) + '">' + esc(st) + "</span></div>";
       }).join("");
     }
-    function applyServerLeaves(docs){
-      serverLeaveItems = (docs || []).sort(function(a, b){
-        var x = String(a.createdAt || a.at || ""), y = String(b.createdAt || b.at || "");
-        return x < y ? 1 : (x > y ? -1 : 0);
-      });
-      renderLeaves();
-      if (document.getElementById("calBox")) renderCalendar();
-    }
-    function loadServerLeaves(){
-      var reg = String(student.regNo || "");
-      var body = { structuredQuery: {
-        from: [{ collectionId: "leaveRequests" }],
-        where: { fieldFilter: { field: { fieldPath: "regNo" }, op: "EQUAL", value: { stringValue: reg } } },
-        limit: 50   /* no orderBy: where + orderBy needs a composite
-                       Firestore index (live 400); sorted client-side */
-      } };
-      fetch(BASE + ":runQuery", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
-        .then(function(res){ if (!res.ok) throw new Error("runQuery " + res.status); return res.json(); })
-        .then(function(data){
-          var docs = [];
-          (data || []).forEach(function(row){ if (row.document) docs.push(parseDoc(row.document)); });
-          if (docs.length){ applyServerLeaves(docs); return; }
-          /* No string-match: fall back to listing all and filtering
-             here, so a regNo stored as a number still matches. */
-          fetchCollection("leaveRequests").then(function(all){
-            applyServerLeaves(all.filter(function(d){ return normReg(d.regNo) === normReg(reg); }));
-          }).catch(function(){ /* keep the local list */ });
-        })
-        .catch(function(){
-          fetchCollection("leaveRequests").then(function(all){
-            applyServerLeaves(all.filter(function(d){ return normReg(d.regNo) === normReg(reg); }));
-          }).catch(function(){ /* keep the local list */ });
-        });
-    }
     renderLeaves();
-    loadServerLeaves();
+    // Load the live status from MASC, then re-render list + calendar.
+    fetchStudentLeaves(student).then(function(){ renderLeaves(); renderCalendar(); }).catch(function(){});
     formEl.addEventListener("submit", function(ev){
       ev.preventDefault();
       var from = document.getElementById("leaveFrom").value;
       var to = document.getElementById("leaveTo").value;
       var reason = document.getElementById("leaveReason").value.trim();
       var msg = document.getElementById("leaveMsg");
-      if (!from || !to || !reason){ if (msg){ msg.textContent = t("leaveFill"); msg.className = "msg show error"; } return; }
-      var item = { from: from, to: to, reason: reason, at: new Date().toISOString(), status: "Saved on this phone" };
-      var items = readLeaves(); items.push(item);
-      try { localStorage.setItem(key, JSON.stringify(items)); } catch(e){}
-      /* v1.9.5: leave always goes to the hardcoded server URL. */
-      try {
-        fetch(SERVER_URL + "/leave", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ regNo: student.regNo, name: student.name, from: from, to: to, reason: reason }) }).catch(function(){});
-      } catch(e){}
-      renderLeaves();
-      renderCalendar();
-      loadServerLeaves();
-      if (msg){ msg.textContent = t("leaveSaved"); msg.className = "msg show info"; }
-      document.getElementById("leaveReason").value = "";
+      function showMsg(text, cls){ if (msg){ msg.textContent = text; msg.className = "msg show " + (cls || "info"); } }
+      if (!from || !to || !reason){ showMsg(t("leaveFill"), "error"); return; }
+      if (to < from){ showMsg(t("leaveToBeforeFrom"), "error"); return; }
+      var days = [];
+      var d = new Date(from + "T00:00:00"), end = new Date(to + "T00:00:00");
+      if (isNaN(d) || isNaN(end)){ showMsg(t("leaveFill"), "error"); return; }
+      for (; d <= end; d.setDate(d.getDate() + 1)){ days.push(isoOf(d)); if (days.length > 30){ showMsg(t("leaveTooLong"), "error"); return; } }
+      var already = {};
+      serverLeavesCache.forEach(function(it){ if (it.status !== "Rejected") already[it.date] = true; });
+      if (days.some(function(day){ return already[day]; })){ showMsg(t("leaveDuplicate"), "error"); return; }
+      var btn = document.getElementById("leaveBtn");
+      if (btn) btn.disabled = true;
+      var createdAt = new Date().toISOString();
+      var chain = Promise.resolve();
+      days.forEach(function(day){
+        chain = chain.then(function(){
+          return postDoc("studentLeaveRequests", {
+            studentId: student.id || "", studentName: student.name || "", roll: student.roll || "",
+            department: student.department || "", year: student.year || "", section: student.section || "",
+            date: day, fromDate: from, toDate: to, reason: reason,
+            status: "Pending", decidedBy: "", decidedAt: "",
+            submittedBy: student.regNo || "", createdAt: createdAt
+          });
+        });
+      });
+      chain.then(function(){
+        // Best-effort: notify the class incharge(s) + HOD in the Madha app.
+        return fetchCollection("users").then(function(users){
+          var targets = [];
+          users.forEach(function(u){
+            if (u.role === "hod" || u.role === "admin") targets.push(u.username);
+            if (u.role === "incharge" && String(u.department) === String(student.department) && (!u.year || String(u.year) === String(student.year)) && (!u.section || !student.section || String(u.section) === String(student.section))) targets.push(u.username);
+          });
+          var uniq = [];
+          targets.forEach(function(x){ if (x && uniq.indexOf(x) === -1) uniq.push(x); });
+          var nchain = Promise.resolve();
+          uniq.forEach(function(toUser){
+            nchain = nchain.then(function(){
+              return postDoc("notifications", { toUsername: toUser, type: "student_leave_request", title: "Student Leave Request", message: (student.name || "") + " (" + (student.roll || "") + ") — " + (student.year || "") + " " + (student.department || "") + " — " + from + (to !== from ? " → " + to : "") + " (" + reason + "). Accept / Reject pannunga.", relatedId: "", read: { booleanValue: false }, createdAt: new Date().toISOString() }).catch(function(){});
+            });
+          });
+          return nchain;
+        }).catch(function(){});
+      }).then(function(){
+        if (btn) btn.disabled = false;
+        document.getElementById("leaveReason").value = "";
+        return fetchStudentLeaves(student);
+      }).then(function(){
+        renderLeaves(); renderCalendar();
+        showMsg(t("leaveSaved"), "info");
+      }).catch(function(){
+        if (btn) btn.disabled = false;
+        // Offline fallback: keep it on this phone like before.
+        try { var items = JSON.parse(localStorage.getItem(key) || "[]"); items.push({ from: from, to: to, reason: reason, at: new Date().toISOString(), status: "Saved on this phone" }); localStorage.setItem(key, JSON.stringify(items)); } catch(e){}
+        renderLeaves();
+        showMsg(t("leaveFailed"), "error");
+      });
     });
   }
 
@@ -692,22 +679,6 @@
     return '<div class="row"><dt>' + esc(label) + '</dt><dd>' + esc(value) + "</dd></div>";
   }
 
-  /* v1.9.5: show the stored DOB as DD-MM-YYYY whether it is stored as
-     "2008-01-14", "14-01-2008", "14012008" or "1401" (then "14-01"). */
-  function formatDob(v){
-    var s = String(v || "").trim();
-    if (!s) return "—";
-    var d = s.replace(/\D/g, "");
-    function isYear2(y){ return y === "19" || y === "20"; }
-    if (d.length === 8){
-      if (isYear2(d.slice(4, 6))) return d.slice(0, 2) + "-" + d.slice(2, 4) + "-" + d.slice(4);
-      if (isYear2(d.slice(0, 2))) return d.slice(6, 8) + "-" + d.slice(4, 6) + "-" + d.slice(0, 4);
-      return d.slice(0, 2) + "-" + d.slice(2, 4) + "-" + d.slice(4);
-    }
-    if (d.length === 4) return d.slice(0, 2) + "-" + d.slice(2, 4);
-    return s;
-  }
-
   function renderStudent(student, records){
     currentStudent = student;
     currentRecords = records || [];
@@ -772,9 +743,9 @@
     html += "</div>"; /* student-top */
 
     if (pct !== null && pct < 75){
-      html += '<div class="alert warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>' + esc(t("lowWarn")) + '</span></div>';
+      html += '<div class="alert warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span'> + esc(t("lowWarn")) + '</span></div>';
     } else if (pct !== null){
-      html += '<div class="alert ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span>' + esc(t("goodMsg")) + '</span></div>';
+      html += '<div class="alert ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span'> + esc(t("goodMsg")) + '</span></div>';
     }
 
     html += '<div class="counts">' +
@@ -835,7 +806,6 @@
       detailRow(t("year"), student.year) +
       detailRow(t("section"), student.section) +
       detailRow(t("gender"), student.gender) +
-      detailRow(t("dob"), formatDob(student.dob)) +
       detailRow(t("email"), student.email) +
       detailRow(t("phone"), student.phone) +
       detailRow(t("address"), student.address) +
@@ -885,6 +855,7 @@
     return "";
   }
   function loadLeavesFor(reg){
+    if (serverLeavesLoaded) return serverLeavesCache.map(function(it){ return { from: it.date, to: it.date, reason: it.reason, status: it.status }; });
     try { return JSON.parse(localStorage.getItem("sac_leaves_" + normReg(reg)) || "[]"); } catch(e){ return []; }
   }
   function buildDayMap(){
@@ -898,22 +869,6 @@
     });
     loadLeavesFor(currentStudent ? currentStudent.regNo : "").forEach(function(lv){
       var a = normDateKey(lv.from), b = normDateKey(lv.to);
-      if (!a || !b) return;
-      var d = new Date(a + "T00:00:00"), end = new Date(b + "T00:00:00");
-      for (; d <= end; d.setDate(d.getDate() + 1)){
-        var k = isoOf(d);
-        if (!map[k]) map[k] = { present:0, absent:0, records:[], leaves:[] };
-        map[k].leaves.push(lv);
-      }
-    });
-    /* v1.9.3: server leaves (with a teacher decision) also mark the
-       calendar red, unless the same leave is already saved locally. */
-    var localLeaves = loadLeavesFor(currentStudent ? currentStudent.regNo : "");
-    (serverLeaveItems || []).forEach(function(lv){
-      var lf = lv.from || lv.fromDate || lv.startDate || "", lt = lv.to || lv.toDate || lv.endDate || "";
-      var dup = localLeaves.some(function(x){ return (x.from || "") === lf && (x.to || "") === lt && String(x.reason || "") === String(lv.reason || ""); });
-      if (dup) return;
-      var a = normDateKey(lf), b = normDateKey(lt);
       if (!a || !b) return;
       var d = new Date(a + "T00:00:00"), end = new Date(b + "T00:00:00");
       for (; d <= end; d.setDate(d.getDate() + 1)){
