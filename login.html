@@ -392,9 +392,6 @@
   var LOGIN_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
   function loginBtnHtml(){ return LOGIN_ICON + ' <span id="loginBtnText">' + t("login") + "</span>"; }
 
-  var studentsCache = null;   // [{id, name, roll, regNo, department, year, section, gender}]
-  var studentsPromise = null;
-
   /* ---------- Firestore REST helpers ---------- */
   function parseValue(v){
     if (!v) return "";
@@ -412,33 +409,37 @@
     Object.keys(fields).forEach(function(k){ out[k] = parseValue(fields[k]); });
     return out;
   }
-  function fetchCollection(name){
-    var all = [];
-    function page(token){
-      var url = BASE + "/" + name + "?pageSize=300" + (token ? "&pageToken=" + encodeURIComponent(token) : "");
-      return fetch(url).then(function(res){
-        if (!res.ok) throw new Error("Firebase returned " + res.status);
-        return res.json();
-      }).then(function(data){
-        (data.documents || []).forEach(function(d){ all.push(parseDoc(d)); });
-        if (data.nextPageToken) return page(data.nextPageToken);
-        return all;
-      });
+  /* v1.9.7: fetch ONE student by Register Number. The old code
+     downloaded all 282 students on every login, burning the Firestore
+     read quota and causing 429 "Could not connect" errors. */
+  function findStudentByRegNo(reg){
+    var wanted = normReg(reg);
+    function queryWith(value){
+      var body = { structuredQuery: {
+        from: [{ collectionId: "students" }],
+        where: { fieldFilter: { field: { fieldPath: "regNo" }, op: "EQUAL", value: value } },
+        limit: 5
+      } };
+      return fetch(BASE + ":runQuery", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+        .then(function(res){ if (!res.ok) throw new Error("runQuery " + res.status); return res.json(); })
+        .then(function(data){
+          var docs = [];
+          (data || []).forEach(function(row){ if (row.document) docs.push(parseDoc(row.document)); });
+          return docs;
+        });
     }
-    return page(null);
+    return queryWith({ stringValue: wanted }).then(function(docs){
+      if (docs.length) return docs[0];
+      if (/^\d+$/.test(wanted)) return queryWith({ integerValue: wanted }).then(function(d2){ return d2.length ? d2[0] : null; });
+      return null;
+    });
   }
-  function loadStudents(){
-    if (studentsCache) return Promise.resolve(studentsCache);
-    if (!studentsPromise){
-      studentsPromise = fetchCollection("students").then(function(list){
-        studentsCache = list;
-        return list;
-      }).catch(function(err){
-        studentsPromise = null;
-        throw err;
-      });
-    }
-    return studentsPromise;
+  /* v1.9.7: one cheap probe (1 read) to show the status line, instead of
+     downloading all students just to count them. */
+  function checkLive(){
+    var body = { structuredQuery: { from: [{ collectionId: "students" }], limit: 1 } };
+    return fetch(BASE + ":runQuery", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function(res){ if (!res.ok) throw new Error("runQuery " + res.status); return res.json(); });
   }
 
   /* ---------- Formatting helpers ---------- */
@@ -530,13 +531,8 @@
     statusDot.className = "dot" + (mode ? " " + mode : "");
     statusText.textContent = text;
   }
-  loadStudents().then(function(list){
-    var withReg = list.filter(function(s){ return normReg(s.regNo); }).length;
-    var classes = {};
-    list.forEach(function(s){
-      if (s.department) classes[s.department + "|" + (s.year || "")] = true;
-    });
-    setStatus("live", "Live from MASC · " + list.length + " students · " + withReg + " with Register Number · " + Object.keys(classes).length + " classes");
+  checkLive().then(function(){
+    setStatus("live", "Live from MASC");
   }).catch(function(){
     setStatus("error", "Could not connect to MASC Firebase — check your internet and try again.");
   });
@@ -588,9 +584,6 @@
       if (data && data.ok === false) throw new Error(data.error || "Server refused to save the date of birth");
       /* Confirmed saved — only now create the session and continue. */
       try {
-        if (studentsCache){
-          studentsCache.forEach(function(st){ if (normReg(st.regNo) === pendingReg) st.dob = d1; });
-        }
         localStorage.setItem("sac_session", pendingReg);
       } catch(e){}
       window.location.href = "index.html";
@@ -625,14 +618,12 @@
       return;
     }
 
-    loadStudents().then(function(list){
+    findStudentByRegNo(tried).then(function(student){
       var wanted = normReg(tried);
-      var matches = list.filter(function(s){ return normReg(s.regNo) === wanted; });
-      if (!matches.length){
+      if (!student){
         renderNotFound(tried);
         return null;
       }
-      var student = matches[0];
       /* v1.9.3: date of birth is the password once it is set. */
       var storedDob = normDob(student.dob);
       if (storedDob){
