@@ -411,66 +411,94 @@
     }
   }
 
-  /* ---------- Timetable (MASC collections, honest empty message) ---------- */
+  /* ---------- Timetable: Day Order padi (weekday padi illa) ----------
+     College master timetable Day Order I-VI padi pogum. Admin/Staff/HOD
+     Madha Attendance app-la daily set pandra settings/currentDayOrder
+     dhaan innaiku day order. Adhu innaiku set aagala na, weekday guess-a
+     clear-ah solli kaatrom. Query department+year mattum (30 docs),
+     ella 510 timetable docs-um download panna maatom (Firestore quota). */
   function loadTimetable(student){
     var box = document.getElementById("ttBox");
     if (!box) return;
-    var today = new Date().toLocaleDateString("en-US", { weekday:"long" });
+    var DOW_TO_ORDER = { 1:"I", 2:"II", 3:"III", 4:"IV", 5:"V", 6:"VI" };
+    var DAY_TO_ORDER = { monday:"I", tuesday:"II", wednesday:"III", thursday:"IV", friday:"V", saturday:"VI" };
+    var now = new Date();
+    var todayStr = now.getFullYear() + "-" + String(now.getMonth()+1).padStart(2,"0") + "-" + String(now.getDate()).padStart(2,"0");
     function empty(){
       box.innerHTML = "<h2>" + esc(t("timetableTitle")) + "</h2><p class='sub' style='color:var(--muted)'>" + esc(t("ttNone")) + "</p>";
     }
-    function renderTT(docs){
+    function entryOrder(d){
+      if (d.dayOrder) return String(d.dayOrder).toUpperCase();
+      if (d.dayOfWeek) return DOW_TO_ORDER[Number(d.dayOfWeek)] || "";
+      if (d.day) return DAY_TO_ORDER[String(d.day).toLowerCase()] || "";
+      return "";
+    }
+    function periodNo(d){
+      if (d.periodNumber) return Number(d.periodNumber);
+      var m = String(d.period || "").match(/\d+/);
+      return m ? Number(m[0]) : 99;
+    }
+    function renderTT(docs, order, isFallback){
       var mine = docs.filter(function(d){
-        // Madha writes dayOfWeek as a number (Mon=1..Sat=6); old docs may
-        // still carry a "day" name. Match today properly (M4 fix).
-        var dow = new Date().getDay();
-        var dayOk = (d.dayOfWeek === undefined || d.dayOfWeek === null || d.dayOfWeek === "")
-          ? (!d.day || String(d.day).toLowerCase().indexOf(today.toLowerCase().slice(0,3)) === 0 || String(d.day).toLowerCase() === today.toLowerCase())
-          : (Number(d.dayOfWeek) === dow);
         var depOk = !d.department || String(d.department).toLowerCase() === String(student.department || "").toLowerCase();
         var yrOk = !d.year || String(d.year).toLowerCase() === String(student.year || "").toLowerCase();
-        return dayOk && depOk && yrOk;
-      });
-      var list = mine.length ? mine : docs.filter(function(d){ return (d.dayOfWeek === undefined || d.dayOfWeek === null || d.dayOfWeek === "") && !d.day; });
-      if (!list.length){ empty(); return; }
-      var h = "<h2>" + esc(t("timetableTitle")) + " — " + esc(today) + "</h2>";
+        return depOk && yrOk && entryOrder(d) === order;
+      }).sort(function(a,b){ return periodNo(a) - periodNo(b); });
+      if (!mine.length){ empty(); return; }
+      var h = "<h2>" + esc(t("timetableTitle")) + " \u2014 Day Order " + esc(order) + "</h2>";
+      if (isFallback){
+        h += "<p class='sub' style='color:var(--muted)'>" + esc(lang === "ta"
+          ? "\u0b87\u0ba9\u0bcd\u0bb1\u0bc8\u0baf Day Order \u0b87\u0ba9\u0bcd\u0ba9\u0bc1\u0bae\u0bcd \u0b85\u0bae\u0bc8\u0b95\u0bcd\u0b95\u0baa\u0bcd\u0baa\u0b9f\u0bb5\u0bbf\u0bb2\u0bcd\u0bb2\u0bc8 \u2014 \u0b95\u0bbf\u0bb4\u0bae\u0bc8\u0baa\u0bcd\u0baa\u0b9f\u0bbf \u0b95\u0bbe\u0b9f\u0bcd\u0b9f\u0bc1\u0b95\u0bbf\u0bb1\u0bcb\u0bae\u0bcd."
+          : "Today's Day Order is not set yet \u2014 showing the weekday timetable.") + "</p>";
+      }
       var anyRow = false;
-      list.forEach(function(d){
+      mine.forEach(function(d){
         var rows = [];
-        var j;
-        for (j = 1; j <= 8; j++){
+        for (var j = 1; j <= 8; j++){
           var subj = d["period" + j] || d["subject" + j];
-          if (subj) rows.push({ p: j, s: subj });
+          if (subj) rows.push({ p: j, s: subj, time: "" });
         }
-        if (d.periods) String(d.periods).split(/[,;|]/).forEach(function(p, idx){ if (String(p).trim()) rows.push({ p: idx + 1, s: String(p).trim() }); });
-        if (d.subject && !rows.length) rows.push({ p: String(d.period || "1").replace(/[^0-9]/g, "") || "1", s: d.subject });
+        if (d.periods) String(d.periods).split(/[,;|]/).forEach(function(pp, idx){ if (String(pp).trim()) rows.push({ p: idx + 1, s: String(pp).trim(), time: "" }); });
+        if (d.subject && !rows.length) rows.push({ p: periodNo(d), s: d.subject, time: (d.startTime && d.endTime) ? (d.startTime + "\u2013" + d.endTime) : "" });
         rows.forEach(function(r){
           anyRow = true;
-          h += '<div class="day-row"><span class="period">Period ' + esc(r.p) + "</span>" + '<span class="subject">' + esc(r.s) + "</span></div>";
+          h += '<div class="day-row"><span class="period">Period ' + esc(r.p) + (r.time ? " \u00b7 " + esc(r.time) : "") + '</span><span class="subject">' + esc(r.s) + "</span></div>";
         });
       });
       box.innerHTML = anyRow ? h : ("<h2>" + esc(t("timetableTitle")) + "</h2><p class='sub' style='color:var(--muted)'>" + esc(t("ttNone")) + "</p>");
     }
-    /* Targeted timetable query (v1.13 read fix): ask for today's
-       dayOfWeek only, instead of fetching every timetable entry.
-       If no collection has today's entries, one full fetch of
-       "timetable" runs as a legacy fallback so entries without a
-       numeric dayOfWeek (old "day" names, or no day at all) still
-       show exactly as before. */
-    function tryNext(names, i){
-      if (i >= names.length){
-        fetchCollection("timetable").then(function(docs){
-          if (docs && docs.length){ renderTT(docs); }
-          else empty();
-        }).catch(function(){ empty(); });
-        return;
-      }
-      runQuery(names[i], fieldEqInt("dayOfWeek", new Date().getDay())).then(function(docs){
-        if (docs && docs.length){ renderTT(docs); }
-        else tryNext(names, i+1);
-      }).catch(function(){ tryNext(names, i+1); });
+    function queryMine(){
+      var body = { structuredQuery: {
+        from: [{ collectionId: "timetable" }],
+        where: { compositeFilter: { op: "AND", filters: [
+          { fieldFilter: { field: { fieldPath: "department" }, op: "EQUAL", value: { stringValue: String(student.department || "") } } },
+          { fieldFilter: { field: { fieldPath: "year" }, op: "EQUAL", value: { stringValue: String(student.year || "") } } }
+        ] } },
+        limit: 40
+      } };
+      return fetch(BASE + ":runQuery", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+        .then(function(res){ if (!res.ok) throw new Error("runQuery " + res.status); return res.json(); })
+        .then(function(data){
+          var docs = [];
+          (data || []).forEach(function(row){ if (row.document) docs.push(parseDoc(row.document)); });
+          return docs;
+        });
     }
-    tryNext(["timetable", "timetables", "schedule"], 0);
+    fetch(BASE + "/settings/currentDayOrder")
+      .then(function(res){ return res.ok ? res.json() : null; })
+      .catch(function(){ return null; })
+      .then(function(doc){
+        var setting = doc ? parseDoc(doc) : {};
+        var setToday = setting.value && setting.date === todayStr;
+        var order = setToday ? String(setting.value).toUpperCase() : (DOW_TO_ORDER[now.getDay()] || "");
+        if (!order){ empty(); return; }
+        queryMine().then(function(docs){
+          if (docs.length){ renderTT(docs, order, !setToday); return; }
+          return fetchCollection("timetable").then(function(all){ renderTT(all, order, !setToday); });
+        }).catch(function(){
+          fetchCollection("timetable").then(function(all){ renderTT(all, order, !setToday); }).catch(empty);
+        });
+      });
   }
 
   /* ---------- Leave request — connected to MASC (Firestore) ----------
