@@ -16,7 +16,7 @@ An Android app for MASC students. Log in with your **Register Number** and **dat
 
 ## Features
 
-- Login with Register Number + date of birth (first login uses the phone number saved in MASC to set the date of birth once)
+- Login with Register Number + date of birth, checked by Firebase Authentication (if the date of birth is not added in MASC yet, ask class staff to add it first)
 - Student details + attendance % ring
 - Subject-wise attendance %
 - Date-wise attendance list
