@@ -2,7 +2,7 @@
 
 Check your attendance live from MASC (Madha Arts and Science College).
 
-**Version:** 1.9.6
+**Version:** 1.9.7
 
 ## Live links
 
@@ -17,6 +17,7 @@ An Android app for MASC students. Log in with your **Register Number** and **dat
 ## Features
 
 - Login with Register Number + date of birth, checked by Firebase Authentication (if the date of birth is not added in MASC yet, ask class staff to add it first)
+- Stays logged in when the app is closed — only the Firebase session token is kept on the phone, never the date of birth; Log out clears it
 - Student details + attendance % ring
 - Subject-wise attendance %
 - Date-wise attendance list

@@ -299,7 +299,9 @@
 
 
   /* Main page needs a Firebase Auth login (security migration, Stage B).
-     Tokens come from login.html in sessionStorage; the old localStorage
+     Tokens come from login.html in sessionStorage; if the app was closed,
+     login.html restores them from the saved Firebase refresh token
+     ("sac_saved_login") so students stay logged in. The old localStorage
      "sac_session" (register number only) is no longer trusted. */
   var AUTH = null;
   try { localStorage.removeItem("sac_session"); } catch(e){}
@@ -315,7 +317,19 @@
   function clearAuth(){
     try { sessionStorage.removeItem("sac_auth"); } catch(e){}
     try { localStorage.removeItem("sac_session"); } catch(e){}
+    try { localStorage.removeItem("sac_saved_login"); } catch(e){}
   }
+  /* Keep the saved login (refresh token + uid + register number only,
+     never the date of birth) in step when Firebase rotates the token. */
+  function saveLogin(){
+    if (!AUTH || !AUTH.refreshToken || !AUTH.uid) return;
+    try {
+      localStorage.setItem("sac_saved_login", JSON.stringify({
+        refreshToken: AUTH.refreshToken, uid: AUTH.uid, regNo: AUTH.regNo || ""
+      }));
+    } catch(e){}
+  }
+  saveLogin();
   function refreshAuth(){
     return fetch("https://securetoken.googleapis.com/v1/token?key=" + API_KEY, {
       method: "POST",
@@ -329,6 +343,7 @@
       if (d.refresh_token) AUTH.refreshToken = d.refresh_token;
       AUTH.expiresAt = Date.now() + (Number(d.expires_in || 3600) * 1000);
       try { sessionStorage.setItem("sac_auth", JSON.stringify(AUTH)); } catch(e){}
+      saveLogin();
       return AUTH;
     });
   }

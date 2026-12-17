@@ -307,7 +307,10 @@
 
   /* Already logged in (this browser session)? Go straight to the main page.
      The old localStorage "sac_session" (register number only, no proof of
-     identity) is no longer trusted and is cleared. */
+     identity) is no longer trusted and is cleared. A saved Firebase
+     refresh token ("sac_saved_login", below) is different: Firebase itself
+     checks it on every app open, so closing the app does not log the
+     student out (Sree, 2026-12-17). */
   try { localStorage.removeItem("sac_session"); } catch(e){}
   try {
     var _a = JSON.parse(sessionStorage.getItem("sac_auth") || "null");
@@ -361,8 +364,10 @@
      username = Register Number (<regNo>@student.madha.local),
      password = date of birth as DDMMYYYY. No student document is
      downloaded before login, and no phone number is ever compared
-     here. Tokens live in sessionStorage only (gone when the browser
-     session ends); the date of birth itself is never stored. */
+     here. The ID token lives in sessionStorage; only the Firebase
+     refresh token + uid + register number are kept in localStorage so
+     the student stays logged in when the app is closed. The date of
+     birth itself is NEVER stored. Explicit logout clears everything. */
   function esc(s){
     return String(s == null ? "" : s)
       .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
@@ -406,9 +411,91 @@
   }
   function clearMsg(){ formMsg.textContent = ""; formMsg.className = "msg"; }
 
+
+  /* ---------- Stay logged in (Sree, 2026-12-17) ----------
+     Same as the staff app: closing the app must not log students out.
+     We keep ONLY { refreshToken, uid, regNo } in localStorage — never
+     the date of birth / password. On open, Firebase exchanges the
+     refresh token for a fresh ID token; we then re-check our own
+     studentAuth/{uid} and student document before entering. A definite
+     auth failure (revoked/deleted/no profile) clears the saved login;
+     a plain network problem keeps it and just shows this login page,
+     so one offline open does not log the student out for good. */
+  var authBusy = false;
+  function saveLogin(auth){
+    try {
+      localStorage.setItem("sac_saved_login", JSON.stringify({
+        refreshToken: auth.refreshToken, uid: auth.uid, regNo: auth.regNo
+      }));
+    } catch(e){}
+  }
+  function clearSavedLogin(){
+    try { localStorage.removeItem("sac_saved_login"); } catch(e){}
+    try { sessionStorage.removeItem("sac_auth"); } catch(e){}
+  }
+  function fetchTimeout(url, opts, ms){
+    if (!window.AbortController) return fetch(url, opts);
+    var c = new AbortController();
+    var timer = setTimeout(function(){ c.abort(); }, ms || 8000);
+    opts = opts || {}; opts.signal = c.signal;
+    return fetch(url, opts).then(function(r){ clearTimeout(timer); return r; },
+                                  function(e){ clearTimeout(timer); throw e; });
+  }
+  function autoLogin(){
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem("sac_saved_login") || "null"); } catch(e){}
+    if (!saved || !saved.refreshToken || !saved.uid) return;
+    authBusy = true;
+    checkBtn.disabled = true;
+    checkBtn.textContent = t("loggingIn");
+    var definiteFailure = false;
+    fetchTimeout("https://securetoken.googleapis.com/v1/token?key=" + API_KEY, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(saved.refreshToken)
+    }).then(function(res){
+      if (!res.ok){ definiteFailure = (res.status >= 400 && res.status < 500); throw new Error("refresh " + res.status); }
+      return res.json();
+    }).then(function(d){
+      if (!d.id_token || (d.user_id && d.user_id !== saved.uid)){
+        definiteFailure = true; throw new Error("saved login mismatch");
+      }
+      var auth = {
+        idToken: d.id_token, refreshToken: d.refresh_token || saved.refreshToken,
+        uid: saved.uid, regNo: saved.regNo || "",
+        expiresAt: Date.now() + (Number(d.expires_in || 3600) * 1000)
+      };
+      /* Re-prove the link to a student record: own studentAuth, then
+         own student document — both with the fresh ID token. */
+      return fetchTimeout(BASE + "/studentAuth/" + encodeURIComponent(auth.uid), {
+        headers: { "Authorization": "Bearer " + auth.idToken }
+      }).then(function(res){
+        if (!res.ok){ definiteFailure = (res.status >= 400 && res.status < 500); throw new Error("studentAuth " + res.status); }
+        return res.json();
+      }).then(function(doc){
+        var sid = doc && doc.fields && doc.fields.studentId && doc.fields.studentId.stringValue;
+        if (!sid){ definiteFailure = true; throw new Error("no studentId"); }
+        return fetchTimeout(BASE + "/students/" + encodeURIComponent(sid), {
+          headers: { "Authorization": "Bearer " + auth.idToken }
+        });
+      }).then(function(res){
+        if (!res.ok){ definiteFailure = (res.status >= 400 && res.status < 500); throw new Error("student " + res.status); }
+        saveLogin(auth); /* rotated refresh token */
+        try { sessionStorage.setItem("sac_auth", JSON.stringify(auth)); } catch(e){}
+        window.location.replace("index.html");
+      });
+    }).catch(function(){
+      if (definiteFailure) clearSavedLogin();
+      authBusy = false;
+      checkBtn.disabled = false;
+      checkBtn.innerHTML = loginBtnHtml();
+    });
+  }
+
   /* ---------- Login ---------- */
   form.addEventListener("submit", function(e){
     e.preventDefault();
+    if (authBusy) return; /* auto-login check is running */
     var reg = normReg(input.value);
     if (!reg){
       showMsg(t("enterReg"), "error");
@@ -443,6 +530,7 @@
         var sid = doc && doc.fields && doc.fields.studentId && doc.fields.studentId.stringValue;
         if (!sid) throw new Error("NO_STUDENT_RECORD");
         try { sessionStorage.setItem("sac_auth", JSON.stringify(auth)); } catch(e){}
+        saveLogin(auth); /* stay logged in when the app is closed */
         window.location.href = "index.html";
       });
     }).catch(function(err){
@@ -465,6 +553,8 @@
       checkBtn.innerHTML = loginBtnHtml();
     });
   });
+
+  autoLogin();
 
 })();
 </script>
